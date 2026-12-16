@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAHRABJIK — Electrical, Interior Lighting & Solar Energy | Barelias, Zahle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --navy-mid: #132F54;
+      --gold: #D4A024;
+      --gold-light: #E8BE54;
+      --green: #1E7A56;
+      --green-light: #279B6E;
+      --cyan-accent: #00A8B5;
+      --bg: #F6F8FB;
+      --surface: #FFFFFF;
+      --text: #102136;
+      --muted: #52637A;
+      --border: #DCE3ED;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .ar { font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif; direction: rtl; }
+    header {
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, var(--navy-mid) 55%, var(--green) 55%);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--gold-light);
+    }
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    .brand-sub {
+      font-size: 0.75rem;
+      color: #B8C7DC;
+      display: block;
+      letter-spacing: 0.04em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #E2EAF4;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.4rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: 0.2s ease;
+      font-size: 0.95rem;
+    }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-outline { border: 1.5px solid #fff; color: #fff; }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+    .hero {
+      background: linear-gradient(125deg, var(--navy) 0%, var(--navy-mid) 68%, #123D4B 100%);
+      color: #fff;
+      padding: 4.5rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 320px;
+      height: 320px;
+      border: 2px solid rgba(212, 160, 36, 0.28);
+      transform: rotate(22deg);
+      pointer-events: none;
+    }
+    .container { max-width: 1140px; margin: 0 auto; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(30, 122, 86, 0.28);
+      border: 1px solid var(--green-light);
+      color: #9EE8C8;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      line-height: 1.18;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .hero h1 span { color: var(--gold-light); }
+    .hero p {
+      color: #D5E0EE;
+      font-size: 1.05rem;
+      margin-bottom: 0.85rem;
+      max-width: 62ch;
+    }
+    .hero-ar {
+      color: #F3D587;
+      font-size: 1rem;
+      margin-bottom: 1.75rem;
+      border-right: 3px solid var(--gold);
+      padding-right: 0.85rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-card {
+      background: rgba(11, 31, 58, 0.72);
+      border: 1px solid rgba(212, 160, 36, 0.45);
+      padding: 1.75rem;
+      border-radius: 6px;
+    }
+    .hero-card h3 {
+      color: var(--gold-light);
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+    .pillar-list { list-style: none; display: grid; gap: 0.9rem; }
+    .pillar-list li {
+      padding-left: 0.9rem;
+      border-left: 3px solid var(--green-light);
+    }
+    .pillar-list strong { display: block; color: #fff; font-size: 0.98rem; }
+    .pillar-list span { color: #C2D1E5; font-size: 0.88rem; }
+    section { padding: 4rem 1.5rem; }
+    .section-head { margin-bottom: 2.25rem; }
+    .section-tag {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+    .section-head h2 {
+      font-size: 1.9rem;
+      color: var(--navy);
+      margin-top: 0.25rem;
+    }
+    .section-head .ar-sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-top: 0.25rem;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 6px;
+      padding: 1.65rem;
+      box-shadow: 0 4px 16px rgba(11, 31, 58, 0.04);
+    }
+    .card.gold { border-top-color: var(--gold); }
+    .card.green { border-top-color: var(--green); }
+    .card.cyan { border-top-color: var(--cyan-accent); }
+    .card-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+    .card h3 { font-size: 1.18rem; color: var(--navy); margin-bottom: 0.55rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 0.75rem; }
+    .card .ar-line {
+      font-size: 0.9rem;
+      color: var(--navy-mid);
+      background: #F1F5FA;
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+    }
+    .audience-band {
+      background: var(--navy);
+      color: #fff;
+    }
+    .audience-band h2 { color: #fff; }
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .aud-box {
+      background: var(--navy-mid);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 1.4rem;
+      border-radius: 6px;
+    }
+    .aud-box h4 { color: var(--gold-light); margin-bottom: 0.4rem; font-size: 1.05rem; }
+    .aud-box p { color: #D5E0EE; font-size: 0.92rem; }
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--green);
+      border-radius: 6px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .contact-item { margin-bottom: 0.85rem; }
+    .contact-item strong { color: var(--navy); display: block; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .contact-item span, .contact-item a { color: var(--text); font-size: 1.08rem; font-weight: 600; text-decoration: none; }
+    footer {
+      background: #071529;
+      color: #9FB1C8;
+      padding: 2rem 1.5rem;
+      font-size: 0.88rem;
+      border-top: 2px solid var(--gold);
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    @media (max-width: 820px) {
+      .hero-grid, .contact-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="#top" class="brand">
+        <div class="brand-mark">K</div>
+        <div>
+          <span class="brand-title">KAHRABJIK</span>
+          <span class="brand-sub">Electrical • Interior Lighting • Solar Energy</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#sectors">Sectors</a>
+        <a href="#why">Why Kahrabjik</a>
+        <a href="#contact" class="btn btn-gold">Request Consultation</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Barelias, Zahle • Bekaa Region, Lebanon</span>
+        <h1>Architectural Electrical, Lighting &amp; <span>Solar Energy</span> Solutions</h1>
+        <p>
+          KAHRABJIK delivers practical, technically precise electrical engineering, architectural LED lighting, and photovoltaic solar installations across the Bekaa region—built for long-term reliability and measurable energy savings.
+        </p>
+        <p class="hero-ar ar">
+          كهربجيك — حلول هندسية متكاملة للتمديدات الكهربائية، الإنارة المعمارية الداخلية، وأنظمة الطاقة الشمسية في بر الياس، زحلة والبقاع.
+        </p>
+        <div class="hero-actions">
+          <a href="tel:+96103458109" class="btn btn-gold">Call +961 03 458 109</a>
+          <a href="#services" class="btn btn-outline">Explore Services</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Core Brand Pillars</h3>
+        <ul class="pillar-list">
+          <li>
+            <strong>Energy Independence</strong>
+            <span>Reliable solar &amp; three-phase power engineered for uninterrupted daily operations.</span>
+          </li>
+          <li>
+            <strong>Peace of Mind</strong>
+            <span>Clean, code-compliant installations and responsive maintenance in Barelias &amp; Zahle.</span>
+          </li>
+          <li>
+            <strong>Measurable Energy Savings</strong>
+            <span>High-efficiency LED profiles and optimized solar systems tailored to your load.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">What We Do</span>
+        <h2>Core Services</h2>
+        <p class="ar-sub ar">خدماتنا الأساسية للمنازل، المطاعم، صالات العرض، والمنشآت الصناعية</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-num">01 / RESIDENTIAL &amp; ARCHITECTURAL</div>
+          <h3>Residential &amp; Architectural Electrical Installations</h3>
+          <p>Complete home electrical wiring, distribution panels, smart protection, and modern architectural infrastructure built for safety and future expansion.</p>
+          <div class="ar-line ar">تمديدات كهربائية منزلية ومعمارية متكاملة بأعلى معايير الأمان والدقة.</div>
+        </article>
+        <article class="card gold">
+          <div class="card-num">02 / LIGHTING DESIGN</div>
+          <h3>Interior Lighting Design</h3>
+          <p>Custom LED profiles, recessed architectural lines, and warm-to-neutral lighting scenes crafted for homes, showrooms, and hospitality venues.</p>
+          <div class="ar-line ar">تصميم الإنارة الداخلية وبروفايلات LED المعمارية للمنازل وصالات العرض.</div>
+        </article>
+        <article class="card green">
+          <div class="card-num">03 / SOLAR &amp; PV</div>
+          <h3>Solar Energy Systems</h3>
+          <p>End-to-end photovoltaic solar sizing, inverter integration, and battery storage engineered for true energy independence and lower monthly bills.</p>
+          <div class="ar-line ar">أنظمة الطاقة الشمسية الكهروضوئية لتحقيق الاستقلالية وتوفير الطاقة.</div>
+        </article>
+        <article class="card cyan">
+          <div class="card-num">04 / COMMERCIAL &amp; INDUSTRIAL</div>
+          <h3>Commercial &amp; Industrial Contracting</h3>
+          <p>Three-phase electrical contracting for restaurants, showrooms, and factories, backed by dedicated machine maintenance services in Barelias, Zahle.</p>
+          <div class="ar-line ar">مقاولات كهربائية ثلاثية الطور (3-Phase) وصيانة الآلات في بر الياس وزحلة.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="audience-band" id="sectors">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag" style="color: #9EE8C8;">Who We Serve</span>
+        <h2>Built for the Bekaa Region</h2>
+        <p class="ar-sub ar" style="color: #C2D1E5;">نخدم أصحاب المنازل والقطاعات التجارية والصناعية في البقاع</p>
+      </div>
+      <div class="audience-grid">
+        <div class="aud-box">
+          <h4>Homeowners</h4>
+          <p>Modern home wiring, architectural LED lighting, and dependable residential solar systems.</p>
+        </div>
+        <div class="aud-box">
+          <h4>Commercial Venues</h4>
+          <p>Tailored lighting ambiance and three-phase power distribution for restaurants and showrooms.</p>
+        </div>
+        <div class="aud-box">
+          <h4>Industrial Facilities</h4>
+          <p>Heavy-duty three-phase electrical contracting and preventive machine maintenance in Barelias, Zahle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Brand Approach</span>
+        <h2>Practical Energy Consulting, Technical Precision</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Consultative Engineering</h3>
+          <p>We assess your exact electrical load, architectural layout, and operational schedule before recommending equipment—so every dinar invested delivers measurable performance.</p>
+        </div>
+        <div class="card green">
+          <h3>Clean Architectural Execution</h3>
+          <p>From minimalist linear lighting to structured three-phase control panels, every installation reflects clean geometry, clear labeling, and long-term serviceability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-card">
+        <div>
+          <span class="section-tag">Get In Touch</span>
+          <h2 style="color: var(--navy); margin: 0.35rem 0 0.75rem;">Start Your Project with KAHRABJIK</h2>
+          <p style="color: var(--muted); margin-bottom: 0.75rem;">
+            Need a site assessment for residential wiring, architectural LED lighting, solar energy, or industrial three-phase maintenance in the Bekaa region? Reach out directly.
+          </p>
+          <p class="ar" style="color: var(--navy-mid); font-weight: 500;">
+            تواصل معنا اليوم للاستشارة والمعاينة الميدانية في بر الياس، زحلة وكافة مناطق البقاع.
+          </p>
+        </div>
+        <div>
+          <div class="contact-item">
+            <strong>Brand</strong>
+            <span>KAHRABJIK (kahrabjik)</span>
+          </div>
+          <div class="contact-item">
+            <strong>Location</strong>
+            <span>Barelias, Zahle — Bekaa Region, Lebanon</span>
+          </div>
+          <div class="contact-item">
+            <strong>Phone / WhatsApp</strong>
+            <a href="tel:+96103458109">+961 03 458 109</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>KAHRABJIK</strong> — Barelias, Zahle, Bekaa Region, Lebanon</div>
+      <div>Electrical Installations • Interior Lighting • Solar Energy • Industrial Maintenance</div>
+    </div>
+  </footer>
+</body>
+</html>
